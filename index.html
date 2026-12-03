@@ -460,6 +460,63 @@
       color: var(--warna-redup);
     }
 
+    .lagu-kartu {
+      position: relative;
+      isolation: isolate;
+      max-width: 760px;
+      padding: clamp(20px, 4vw, 36px);
+      overflow: hidden;
+      border: 1px solid #8cecff30;
+      border-radius: 24px;
+      background: linear-gradient(135deg, #0b1425ed, #11182bed);
+      animation: lagu-kartu-glow 4s ease-in-out infinite;
+    }
+
+    @keyframes lagu-kartu-glow {
+      0%, 100% { box-shadow: 0 16px 40px #050b1866; }
+      50% { box-shadow: 0 0 36px #22d3ee22, 0 20px 48px #050b1880; }
+    }
+
+    .gelombang-audio {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      height: 36px;
+      margin-bottom: 16px;
+    }
+
+    .gelombang-audio span {
+      width: 5px;
+      height: 28px;
+      border-radius: 999px;
+      background: linear-gradient(#67e8f9, #a78bfa);
+      transform: scaleY(.3);
+      animation: gelombang-audio 1s ease-in-out infinite alternate;
+    }
+
+    .gelombang-audio span:nth-child(3n) { height: 18px; animation-delay: .2s; }
+    .gelombang-audio span:nth-child(3n + 1) { height: 32px; animation-delay: .4s; }
+    .gelombang-audio span:nth-child(3n + 2) { height: 23px; animation-delay: .1s; }
+
+    @keyframes gelombang-audio {
+      to { opacity: .65; transform: scaleY(1); }
+    }
+
+    .pemutar-spotify {
+      display: block;
+      width: 100%;
+      max-width: 640px;
+      border: 0;
+      border-radius: 12px;
+      box-shadow: 0 16px 40px #050b1866;
+    }
+
+    .tautan-lagu {
+      display: inline-block;
+      margin-top: 14px;
+      color: #8cecff;
+    }
+
     .tentang-grid {
       display: grid;
       grid-template-columns: 1.1fr 0.9fr;
@@ -738,6 +795,7 @@
       <div class="tautan-nav">
         <a href="#tentang">Tentang</a>
         <a href="#proyek">Proyek</a>
+        <a href="#lagu-favorit">Lagu Favorit</a>
         <a href="#kontak">Kontak</a>
       </div>
     </nav>
@@ -859,6 +917,31 @@
       </div>
     </section>
 
+    <section class="wadah" id="lagu-favorit">
+      <div class="lagu-kartu">
+        <div class="gelombang-audio" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+        <p class="label-atas">Lagu pilihan saya</p>
+        <h2 class="judul-bagian">Lagu Favorit</h2>
+        <p class="pengantar-bagian">Dengarkan lagu favorit saya melalui Spotify.</p>
+        <iframe
+          class="pemutar-spotify"
+          title="Pemutar lagu favorit di Spotify"
+          src="https://open.spotify.com/embed/track/0UOG0zUn7t8m8QcxfzR7AH?utm_source=generator"
+          width="100%"
+          height="152"
+          loading="lazy"
+          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+          referrerpolicy="strict-origin-when-cross-origin">
+        </iframe>
+        <a class="tautan-lagu" href="https://open.spotify.com/track/0UOG0zUn7t8m8QcxfzR7AH" target="_blank" rel="noopener noreferrer">
+          Buka lagu di Spotify
+        </a>
+      </div>
+    </section>
+
     <section class="wadah" id="kontak">
       <div class="kontak">
         <p class="label-atas">Hubungi saya</p>
@@ -908,7 +991,7 @@
 
   <footer>
     <div class="wadah">
-      © <span id="tahun"></span> NIZAM ALFARIZI. Dibuat dengan semangat belajar.
+      © <span id="tahun"></span>NIZAM ALFARIZ.Dibuat dengan semangat belajar.
     </div>
   </footer>
 
