@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portofolio pribadi dan karya saya.">
+  <title>Portofolio | NIZAM</title>
+  <style>
+    /* Warna utama: ubah nilai di bawah ini untuk mengganti tema. */
+    :root {
+      --warna-utama: #514691;
+      --warna-gelap: #eaf6ff;
+      --warna-latar: #050914;
+      --warna-kartu: #101a2d;
+      --warna-teks: #e3edf8;
+      --warna-redup: #acbbcf;
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      position: relative;
+      isolation: isolate;
+      margin: 0;
+      background: var(--warna-latar);
+      color: var(--warna-teks);
+      font-family: "Segoe UI", Arial, sans-serif;
+      line-height: 1.7;
+    }
+
+    body::before,
+    body::after {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      content: "";
+      pointer-events: none;
+    }
+
+    body::before {
+      inset: -35%;
+      background:
+        radial-gradient(ellipse at 18% 24%, #164e6380, transparent 34%),
+        radial-gradient(ellipse at 76% 34%, #4c1d9580, transparent 32%),
+        radial-gradient(ellipse at 45% 88%, #0e749055, transparent 36%);
+      filter: blur(42px);
+      animation: space-nebula 28s ease-in-out infinite alternate;
+    }
+
+    body::after {
+      inset: -8% 0;
+      opacity: 0.48;
+      background-image:
+        radial-gradient(#ffffff 1px, transparent 1.5px),
+        radial-gradient(#9fe7ff 1px, transparent 1.5px),
+        radial-gradient(#c4b5fd 1px, transparent 1.5px);
+      background-position: 0 0, 38px 62px, 85px 21px;
+      background-size: 112px 112px, 173px 173px, 241px 241px;
+      animation: space-stars 75s linear infinite;
+      transform: translate3d(0, var(--parallax-offset, 0px), 0);
+    }
+
+    @keyframes space-nebula {
+      from { transform: translate3d(-2%, 1%, 0) rotate(-4deg) scale(1); }
+      to { transform: translate3d(3%, -2%, 0) rotate(5deg) scale(1.1); }
+    }
+
+    @keyframes space-stars {
+      from { background-position: 0 0, 38px 62px, 85px 21px; }
+      to { background-position: 112px 224px, -135px 235px, 326px -220px; }
+    }
+
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      right: 0;
+      left: 0;
+      z-index: 20;
+      height: 3px;
+      background: #dbeafe1c;
+      pointer-events: none;
+    }
+
+    .scroll-progress span {
+      display: block;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, #22d3ee, #a78bfa);
+      box-shadow: 0 0 12px #67e8f9aa;
+      transform: scaleX(0);
+      transform-origin: left center;
+    }
+
+    a { color: inherit; }
+
+    .wadah {
+      width: min(1080px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    .navigasi {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 22px 0;
+    }
+
+    .logo {
+      color: var(--warna-utama);
+      font-size: 1.1rem;
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .tautan-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 22px;
+    }
+
+    .tautan-nav a {
+      position: relative;
+      color: #b6c4d6;
+      font-size: 0.92rem;
+      text-decoration: none;
+      transition: color 180ms ease;
+    }
+
+    .tautan-nav a:hover { color: var(--warna-utama); }
+
+    .tautan-nav a::after {
+      position: absolute;
+      right: 0;
+      bottom: -6px;
+      left: 0;
+      height: 2px;
+      border-radius: 2px;
+      background: linear-gradient(90deg, #43d0e9, #a78bfa);
+      content: "";
+      transform: scaleX(0);
+      transition: transform 180ms ease;
+    }
+
+    .tautan-nav a:hover::after,
+    .tautan-nav a[aria-current="location"]::after {
+      transform: scaleX(1);
+    }
+
+    .tautan-nav a[aria-current="location"] { color: #8cecff; }
+
+    .hero {
+      position: relative;
+      isolation: isolate;
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      align-items: center;
+      gap: 48px;
+      min-height: 490px;
+      padding: 58px 30px 74px;
+      overflow: hidden;
+      border: 1px solid #8cecff30;
+      border-radius: 30px;
+      background: linear-gradient(120deg, #081827, #10243a 54%, #211b3c);
+      box-shadow: 0 24px 70px #11243a20;
+    }
+
+    .hero::before,
+    .hero::after {
+      position: absolute;
+      inset: -35%;
+      z-index: -1;
+      content: "";
+      pointer-events: none;
+    }
+
+    .hero::before {
+      background:
+        radial-gradient(ellipse at 24% 40%, #22d3ee55, transparent 38%),
+        radial-gradient(ellipse at 78% 34%, #a855f755, transparent 34%),
+        radial-gradient(ellipse at 55% 78%, #fb923c25, transparent 36%);
+      filter: blur(28px);
+      animation: aurora-drift 16s ease-in-out infinite alternate;
+    }
+
+    .hero::after {
+      inset: 0;
+      opacity: 0.52;
+      background-image:
+        radial-gradient(#ffffff 1px, transparent 1.5px),
+        radial-gradient(#91e8ff 1px, transparent 1.5px);
+      background-position: 0 0, 42px 58px;
+      background-size: 92px 92px, 137px 137px;
+      animation: star-drift 55s linear infinite;
+    }
+
+    .hero > div {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero > .hero-art {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .hero-art { overflow: hidden; }
+
+    .planet-orbit {
+      position: absolute;
+      top: 38px;
+      right: 56px;
+      width: 168px;
+      height: 78px;
+      border: 1px solid #b9c9ff70;
+      border-radius: 50%;
+      box-shadow: 0 0 22px #818cf833, inset 0 0 16px #818cf822;
+      transform: rotate(-24deg);
+      animation: planet-orbit 28s linear infinite;
+    }
+
+    .orbit-planet {
+      position: absolute;
+      top: -11px;
+      left: calc(50% - 11px);
+      width: 22px;
+      height: 22px;
+      border: 1px solid #c4b5fd;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 28%, #f0abfc, #7c3aed 58%, #312e81);
+      box-shadow: 0 0 18px #c084fcbb;
+    }
+
+    .meteor {
+      position: absolute;
+      width: 120px;
+      height: 2px;
+      opacity: 0;
+      border-radius: 50%;
+      background: linear-gradient(90deg, transparent, #a5f3fc, #ffffff);
+      box-shadow: 0 0 12px #67e8f9;
+      transform: rotate(-35deg);
+      animation: meteor-pass 12s ease-in infinite;
+    }
+
+    .meteor-one { top: 14%; right: 14%; }
+    .meteor-two { top: 47%; right: 23%; animation-delay: 4s; }
+    .meteor-three { top: 68%; right: 42%; animation-delay: 8s; }
+
+    @keyframes planet-orbit {
+      from { transform: rotate(-24deg); }
+      to { transform: rotate(336deg); }
+    }
+
+    @keyframes meteor-pass {
+      0%, 72%, 100% { opacity: 0; transform: translate(0, 0) rotate(-35deg); }
+      74% { opacity: 0.9; }
+      84% { opacity: 0; transform: translate(-250px, 175px) rotate(-35deg); }
+    }
+
+    .hero .label-atas { color: #8cecff; }
+
+    .hero h1 {
+      color: #f3fbff;
+      text-shadow: 0 0 32px #67e8f955;
+    }
+
+    .hero .deskripsi-hero { color: #c2d3e2; }
+
+    .hero .tombol {
+      background: linear-gradient(110deg, #13b8ce, #7077f6);
+      box-shadow: 0 8px 26px #22d3ee35;
+    }
+
+    .hero .tombol:hover { background: linear-gradient(110deg, #0e91a4, #565dde); }
+
+    @keyframes aurora-drift {
+      0% { transform: translate3d(-4%, 2%, 0) rotate(-5deg) scale(1); }
+      100% { transform: translate3d(5%, -3%, 0) rotate(7deg) scale(1.12); }
+    }
+
+    @keyframes star-drift {
+      from { background-position: 0 0, 42px 58px; }
+      to { background-position: 92px 92px, -95px 195px; }
+    }
+
+    .dragon-scene {
+      position: relative;
+      isolation: isolate;
+      height: clamp(190px, 26vw, 300px);
+      margin: 18px 0;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 52% 120%, #146b82aa, transparent 50%),
+        linear-gradient(110deg, #081827, #12223a 52%, #241b3d);
+    }
+
+    .dragon-scene::before {
+      position: absolute;
+      inset: -60%;
+      z-index: -1;
+      content: "";
+      background:
+        radial-gradient(ellipse at 42% 45%, #2dd4bf40, transparent 34%),
+        radial-gradient(ellipse at 70% 55%, #a855f740, transparent 36%);
+      filter: blur(22px);
+      animation: aurora-drift 18s ease-in-out infinite alternate-reverse;
+    }
+
+    .dragon-art {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .dragon-one {
+      transform-origin: center;
+      animation: dragon-glide 12s ease-in-out infinite alternate;
+    }
+
+    .dragon-two {
+      transform-origin: center;
+      animation: dragon-glide 15s ease-in-out infinite alternate-reverse;
+    }
+
+    .dragon-wing {
+      transform-box: fill-box;
+      transform-origin: 50% 80%;
+      animation: dragon-wing 3.8s ease-in-out infinite alternate;
+    }
+
+    @keyframes dragon-glide {
+      0% { transform: translateX(-1.5%) translateY(3px); }
+      100% { transform: translateX(1.5%) translateY(-8px); }
+    }
+
+    @keyframes dragon-wing {
+      from { opacity: 0.68; transform: rotate(-4deg) scaleY(0.9); }
+      to { opacity: 1; transform: rotate(4deg) scaleY(1.05); }
+    }
+
+    .label-atas {
+      margin: 0 0 12px;
+      color: var(--warna-utama);
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+    }
+
+    h1, h2, h3, p { margin-top: 0; }
+
+    h1 {
+      max-width: 700px;
+      margin-bottom: 18px;
+      color: var(--warna-gelap);
+      font-size: clamp(2.5rem, 7vw, 4.7rem);
+      line-height: 1.08;
+      letter-spacing: -0.055em;
+    }
+
+    .deskripsi-hero {
+      max-width: 590px;
+      margin-bottom: 28px;
+      color: var(--warna-redup);
+      font-size: 1.1rem;
+    }
+
+    .tombol {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 10px 20px;
+      border: 0;
+      border-radius: 999px;
+      background: var(--warna-utama);
+      color: #fff;
+      font: inherit;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 160ms ease, background 160ms ease, box-shadow 200ms ease;
+    }
+
+    .tombol:hover {
+      transform: translateY(-2px);
+      background: #0e7490;
+    }
+
+    .tombol:hover,
+    .tombol:focus-visible,
+    .tombol:active {
+      box-shadow: 0 0 24px #22d3ee66;
+    }
+
+    .tombol:focus-visible {
+      outline: 2px solid #e0f2fe;
+      outline-offset: 3px;
+    }
+
+    .foto-placeholder {
+      position: relative;
+      display: grid;
+      place-items: center;
+      width: min(100%, 300px);
+      aspect-ratio: 1;
+      justify-self: center;
+      border: 2px solid #a7f3ff;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 30% 25%, #7dd3fc 0 10%, transparent 11%),
+        linear-gradient(145deg, #172b45, #111827);
+      color: var(--warna-utama);
+      font-size: 5rem;
+      font-weight: 800;
+      box-shadow: 0 0 0 8px #67e8f920, 0 24px 60px #050b18a8;
+      animation: foto-mengambang 5s ease-in-out infinite;
+    }
+
+    @keyframes foto-mengambang {
+      0%, 100% { transform: translateY(0); box-shadow: 0 0 0 8px #67e8f920, 0 24px 60px #050b18a8; }
+      50% { transform: translateY(-8px); box-shadow: 0 0 0 12px #67e8f92b, 0 28px 68px #050b18bb; }
+    }
+
+    .foto-placeholder img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    section { padding: 70px 0; }
+
+    .bagian-putih {
+      border-block: 1px solid #8cecff18;
+      background: linear-gradient(120deg, #0b1425e8, #101a2de8);
+      backdrop-filter: blur(8px);
+    }
+
+    .judul-bagian {
+      margin-bottom: 10px;
+      color: var(--warna-gelap);
+      font-size: clamp(1.8rem, 4vw, 2.5rem);
+      line-height: 1.2;
+    }
+
+    .pengantar-bagian {
+      max-width: 620px;
+      margin-bottom: 34px;
+      color: var(--warna-redup);
+    }
+
+    .tentang-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 46px;
+      align-items: start;
+    }
+
+    .tentang-teks { color: var(--warna-redup); }
+    .tentang-teks p:last-child { margin-bottom: 0; }
+
+    .daftar-keahlian {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .keahlian {
+      padding: 8px 14px;
+      border: 1px solid #9a8cff55;
+      border-radius: 999px;
+      background: #171d3a;
+      color: #9cecff;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .kartu-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .kartu {
+      position: relative;
+      padding: 24px;
+      overflow: hidden;
+      border: 1px solid #8cecff25;
+      border-radius: var(--radius);
+      background: linear-gradient(145deg, #101a2df2, #142239f2);
+      box-shadow: 0 14px 36px #02061766;
+      transition: transform 260ms ease, border-color 260ms ease, box-shadow 260ms ease;
+    }
+
+    .kartu::before {
+      position: absolute;
+      top: -90px;
+      right: -70px;
+      width: 190px;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: radial-gradient(circle, #67e8f938, transparent 70%);
+      content: "";
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 260ms ease;
+    }
+
+    .kartu:hover,
+    .kartu:active {
+      transform: translateY(-5px);
+      border-color: #8cecff80;
+      box-shadow: 0 20px 44px #02061788, 0 0 24px #22d3ee22;
+    }
+
+    .kartu:hover::before,
+    .kartu:active::before {
+      opacity: 1;
+    }
+
+    body.animasi-scroll-aktif .kartu,
+    body.animasi-scroll-aktif .keahlian,
+    body.animasi-scroll-aktif .tentang-grid,
+    body.animasi-scroll-aktif .kontak {
+      opacity: 0;
+      transform: translateY(28px) scale(0.98);
+      transition: opacity 650ms ease, transform 650ms cubic-bezier(0.2, 0.7, 0.2, 1), border-color 260ms ease, box-shadow 260ms ease;
+    }
+
+    body.animasi-scroll-aktif .kartu:nth-child(2),
+    body.animasi-scroll-aktif .keahlian:nth-child(2) { transition-delay: 120ms; }
+    body.animasi-scroll-aktif .kartu:nth-child(3),
+    body.animasi-scroll-aktif .keahlian:nth-child(3) { transition-delay: 240ms; }
+    body.animasi-scroll-aktif .keahlian:nth-child(4) { transition-delay: 360ms; }
+    body.animasi-scroll-aktif .keahlian:nth-child(5) { transition-delay: 480ms; }
+
+    body.animasi-scroll-aktif .kartu.animasi-terlihat,
+    body.animasi-scroll-aktif .keahlian.animasi-terlihat,
+    body.animasi-scroll-aktif .tentang-grid.animasi-terlihat,
+    body.animasi-scroll-aktif .kontak.animasi-terlihat {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    body.animasi-scroll-aktif .kartu.animasi-terlihat:hover,
+    body.animasi-scroll-aktif .kartu.animasi-terlihat:active {
+      transform: translateY(-5px) scale(1.01);
+    }
+
+    .nomor-proyek {
+      display: inline-block;
+      margin-bottom: 22px;
+      color: var(--warna-utama);
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+    }
+
+    .kartu h3 {
+      margin-bottom: 8px;
+      color: var(--warna-gelap);
+      font-size: 1.15rem;
+    }
+
+    .kartu p {
+      margin-bottom: 0;
+      color: var(--warna-redup);
+      font-size: 0.95rem;
+    }
+
+    .kontak {
+      padding: 42px;
+      border-radius: 26px;
+      background: linear-gradient(125deg, #091827, #10243a 60%, #1c1a35);
+      border: 1px solid #8cecff2b;
+      color: #fff;
+    }
+
+    .kontak .judul-bagian { color: #fff; }
+    .kontak .label-atas { color: #8cecff; }
+    .kontak .pengantar-bagian { color: #bfcedd; }
+
+    .detail-kontak {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px 28px;
+    }
+
+    .detail-kontak a {
+      color: #a9efff;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .detail-kontak a:hover { text-decoration: underline; }
+
+    footer {
+      padding: 26px 0;
+      color: var(--warna-redup);
+      font-size: 0.9rem;
+      text-align: center;
+    }
+
+    .ninja-scene {
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-evenly;
+      gap: 12px;
+      height: 190px;
+      padding: 12px max(20px, calc((100% - 900px) / 2)) 0;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 50% 100%, #264a66, transparent 62%),
+        linear-gradient(180deg, #101c2c, #08111d);
+    }
+
+    .ninja-scene::before {
+      position: absolute;
+      top: 28%;
+      left: -20%;
+      width: 140%;
+      height: 1px;
+      content: "";
+      background: linear-gradient(90deg, transparent, #67e8f988, #c4b5fd66, transparent);
+      box-shadow: 0 0 28px 4px #67e8f944;
+      animation: ninja-light 7s ease-in-out infinite alternate;
+    }
+
+    .ninja-figure {
+      position: relative;
+      z-index: 1;
+      width: clamp(66px, 10vw, 112px);
+      height: 160px;
+      flex: 0 1 112px;
+      filter: drop-shadow(0 0 14px #67e8f933);
+      animation: ninja-float 3.4s ease-in-out infinite;
+    }
+
+    .ninja-figure:nth-child(even) { animation-delay: -1.7s; }
+    .ninja-figure:nth-child(3) { animation-delay: -0.8s; }
+
+    @keyframes ninja-float {
+      0%, 100% { transform: translateY(4px); }
+      50% { transform: translateY(-9px); }
+    }
+
+    @keyframes ninja-light {
+      from { transform: translateX(-12%); opacity: 0.45; }
+      to { transform: translateX(12%); opacity: 1; }
+    }
+
+    @media (max-width: 760px) {
+      .hero {
+        grid-template-columns: 1fr;
+        gap: 36px;
+        padding: 48px 20px 60px;
+      }
+
+      .foto-placeholder {
+        grid-row: 1;
+        width: min(62vw, 230px);
+      }
+
+      .planet-orbit {
+        top: 24px;
+        right: 24px;
+        width: 128px;
+        height: 60px;
+      }
+
+      .orbit-planet {
+        top: -8px;
+        left: calc(50% - 8px);
+        width: 16px;
+        height: 16px;
+      }
+
+      .meteor { width: 82px; }
+      .hero { border-radius: 22px; }
+      .tentang-grid { grid-template-columns: 1fr; gap: 24px; }
+      .kartu-grid { grid-template-columns: 1fr; }
+      .kontak { padding: 30px 24px; }
+      .ninja-scene { height: 150px; }
+      .ninja-figure { height: 125px; }
+    }
+
+    @media (max-width: 520px) {
+      .wadah { width: min(100% - 28px, 1080px); }
+      .navigasi { align-items: flex-start; }
+      .tautan-nav { justify-content: flex-end; gap: 8px 14px; }
+      .tautan-nav a { font-size: 0.82rem; }
+      section { padding: 54px 0; }
+      .ninja-figure { width: 58px; flex-basis: 58px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+
+      body.animasi-scroll-aktif .kartu,
+      body.animasi-scroll-aktif .keahlian,
+      body.animasi-scroll-aktif .tentang-grid,
+      body.animasi-scroll-aktif .kontak {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+
+      body::after { transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="scroll-progress" aria-hidden="true">
+    <span id="scroll-progress-bar"></span>
+  </div>
+  <header class="wadah">
+    <nav class="navigasi" aria-label="Navigasi utama">
+      <a class="logo" href="#beranda">PORTOFOLIO</a>
+      <div class="tautan-nav">
+        <a href="#tentang">Tentang</a>
+        <a href="#proyek">Proyek</a>
+        <a href="#kontak">Kontak</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="wadah hero" id="beranda">
+      <div class="hero-art" aria-hidden="true">
+        <div class="planet-orbit">
+          <span class="orbit-planet"></span>
+        </div>
+        <span class="meteor meteor-one"></span>
+        <span class="meteor meteor-two"></span>
+        <span class="meteor meteor-three"></span>
+      </div>
+      <div>
+        <p class="label-atas">Halo, saya</p>
+        <h1>NIZAM ALFARIZI</h1>
+        <p class="deskripsi-hero">
+          Saya seorang siswa SMK KRIAN 2 SIDOARJO. Saya senang belajar,
+          mencoba hal baru, dan membuat karya yang bermanfaat.
+        </p>
+        <a class="tombol" href="#proyek">Lihat Karya Saya</a>
+      </div>
+      <div class="foto-placeholder" aria-label="Foto profil">
+        <span>NK</span>
+        <img id="foto-profil" src="profile-photo.jpeg" alt="Foto profil Nizam">
+      </div>
+    </section>
+
+    <section class="bagian-putih" id="tentang">
+      <div class="wadah tentang-grid">
+        <div>
+          <p class="label-atas">Kenalan lebih dekat</p>
+          <h2 class="judul-bagian">Tentang Saya</h2>
+          <div class="tentang-teks">
+            <p>
+              Keseharian saya hanya sekolah dan sepulang sekolah melanjutkan dengan berkegiatan gym untuk mengisi kegiatan saya di sore hari saya berfikir dari pada saya tidur sore lebih baik saya pergi ke gym untuk mengisi kegiatan saya di sore hari setelah itu saya pulang ke rumah dan beristirahat lalu untuk malam hari saya untuk mengisi dengan latihan bermain game dan menonton film untuk mengisi kegiatan saya di malam hari sampai saya merasa ngantuk dan tertidur
+            </p>
+          </div>
+        </div>
+        <div>
+          <h3>Keahlian yang sedang saya kembangkan</h3>
+          <div class="daftar-keahlian">
+            <span class="keahlian">Komunikasi</span>
+            <span class="keahlian">Microsoft Excel dan Word</span>
+            <span class="keahlian">Membuat Surat Resmi</span>
+            <span class="keahlian">Kerja Tim</span>
+            <span class="keahlian">Mengoding</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="dragon-scene" aria-hidden="true">
+      <svg class="dragon-art" viewBox="0 0 1200 280" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="dragon-cyan" x1="0" x2="1" y1="0" y2="1">
+            <stop offset="0" stop-color="#67e8f9"/>
+            <stop offset="1" stop-color="#60a5fa"/>
+          </linearGradient>
+          <linearGradient id="dragon-violet" x1="0" x2="1">
+            <stop offset="0" stop-color="#c4b5fd"/>
+            <stop offset="1" stop-color="#f0abfc"/>
+          </linearGradient>
+        </defs>
+        <g class="dragon-one" fill="none" stroke="url(#dragon-cyan)" stroke-linecap="round" stroke-linejoin="round">
+          <path stroke-width="6" d="M72 179 C143 123 206 90 275 111 C345 132 345 194 415 197 C487 200 512 130 584 119 C659 108 704 162 772 157 C835 153 859 96 920 88 C976 81 1011 118 1062 110"/>
+          <path stroke-width="5" d="M73 179 C43 193 35 218 51 228 C68 238 85 225 82 210 M168 133 C198 145 215 160 222 180 M276 111 C298 88 302 68 294 50 M415 197 C433 218 437 234 428 248 M584 119 C610 98 619 76 614 58 M772 157 C790 180 792 199 779 214"/>
+          <path class="dragon-wing" stroke-width="5" d="M835 112 C801 57 828 28 885 25 C867 49 874 70 905 91 M835 112 C851 70 893 52 938 62 C918 74 913 87 920 103"/>
+          <path stroke-width="5" d="M1047 111 C1071 88 1097 82 1119 91 L1150 78 L1137 103 L1165 111 L1137 121 L1121 141 L1111 121 C1087 130 1066 127 1047 111 Z"/>
+          <path stroke-width="4" d="M1077 93 L1071 71 L1095 89 M1101 88 L1110 67 L1121 93"/>
+          <circle cx="1127" cy="105" r="3" fill="#dffaff" stroke="none"/>
+          <path stroke-width="4" d="M298 50 L311 62 L324 50 M614 58 L628 69 L640 54"/>
+        </g>
+        <g class="dragon-two" fill="none" stroke="url(#dragon-violet)" stroke-linecap="round" stroke-linejoin="round" opacity=".8">
+          <path stroke-width="4" d="M92 235 C177 207 218 218 274 233 C328 248 371 243 409 217 C442 194 470 192 504 202"/>
+          <path class="dragon-wing" stroke-width="4" d="M396 221 C370 187 383 169 418 162 C409 179 419 191 439 197 M396 221 C420 185 452 179 479 188 C460 197 458 205 464 214"/>
+          <path stroke-width="4" d="M500 202 L525 191 L546 197 L564 188 L556 204 L574 211 L552 218 L540 233 L533 218 C520 220 508 214 500 202 Z"/>
+          <path stroke-width="3" d="M523 194 L522 179 L537 191 M541 193 L550 180 L554 198"/>
+        </g>
+        <g fill="#e0f2fe" opacity=".7">
+          <circle cx="165" cy="55" r="2"/><circle cx="238" cy="39" r="1.5"/>
+          <circle cx="695" cy="49" r="2"/><circle cx="1010" cy="45" r="1.5"/>
+          <circle cx="111" cy="93" r="1.5"/><circle cx="680" cy="220" r="1.5"/>
+        </g>
+      </svg>
+    </div>
+
+    <section id="proyek">
+      <div class="wadah">
+        <p class="label-atas">Beberapa yang pernah saya buat</p>
+        <h2 class="judul-bagian">Proyek Pilihan</h2>
+        <p class="pengantar-bagian">
+          
+        <div class="kartu-grid">
+          <article class="kartu">
+            <span class="nomor-proyek">PROYEK 01</span>
+            <h3> MENGARSIP</h3>
+            <p>
+              Menyusun Surat secara rapi dan teratur agar mudah dicari dan ditemukan.
+            </p>
+          </article>
+          <article class="kartu">
+            <span class="nomor-proyek">PROYEK 02</span>
+            <h3>LAPORAN DANA KAS KECIL</h3>
+            <p>
+              Menyusun laporan dana kas kecil di PT agar pengeluaran dan pemasukan selama berbulan-bulan terlihat jelas.
+            </p>
+          </article>
+          <article class="kartu">
+            <span class="nomor-proyek">PROYEK 03</span>
+            <h3>Mail Merge</h3>
+            <p>
+              Membuat laporan menggunakan Mail Merge agar dokumen lebih rapi dan data lebih mudah diperiksa.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="wadah" id="kontak">
+      <div class="kontak">
+        <p class="label-atas">Hubungi saya</p>
+        <h2 class="judul-bagian">Mari Terhubung</h2>
+        <p class="pengantar-bagian">
+          Punya pertanyaan atau ingin bekerja sama? Saya senang mendengar kabar dari kamu.
+        </p>
+        <div class="detail-kontak">
+          <a href="https://www.tiktok.com/@nzamzzam" target="_blank" rel="noopener noreferrer">TikTok</a>
+          <a href="https://wa.me/6281333224734" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+          <a href="https://www.instagram.com/nzamm_z?cnvx=MTIyaWJ1YWJ4Y2U5Zg%3D%3D&utm_source=qr" target="_blank" rel="noopener noreferrer">Instagram</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="ninja-scene" aria-hidden="true">
+    <svg class="ninja-figure" viewBox="0 0 120 170" style="--ninja-color:#22d3ee">
+      <path fill="var(--ninja-color)" d="M60 9C37 9 23 25 23 47L12 77l17 8 8-15v38l-12 48h70l-12-48V70l8 15 17-8-11-30C97 25 83 9 60 9Z"/>
+      <path fill="#102033" d="M29 46c5-18 17-27 31-27s26 9 31 27l-8 22H37z"/>
+      <path fill="#dffaff" d="M39 45c7-5 14-5 21 0-6 4-14 4-21 0Zm22 0c7-5 14-5 21 0-6 4-14 4-21 0Z"/>
+      <path fill="#071321" d="M35 74h50v8H35zM38 105h44v8H38z"/>
+      <path fill="var(--ninja-color)" d="M30 58C15 61 10 72 3 81c15 2 28-4 36-14m48-9c15 3 20 14 27 23-15 2-28-4-36-14"/>
+    </svg>
+    <svg class="ninja-figure" viewBox="0 0 120 170" style="--ninja-color:#a78bfa">
+      <path fill="var(--ninja-color)" d="M60 9C37 9 23 25 23 47L12 77l17 8 8-15v38l-12 48h70l-12-48V70l8 15 17-8-11-30C97 25 83 9 60 9Z"/>
+      <path fill="#102033" d="M29 46c5-18 17-27 31-27s26 9 31 27l-8 22H37z"/>
+      <path fill="#f3e8ff" d="M39 45c7-5 14-5 21 0-6 4-14 4-21 0Zm22 0c7-5 14-5 21 0-6 4-14 4-21 0Z"/>
+      <path fill="#071321" d="M35 74h50v8H35zM38 105h44v8H38z"/>
+      <path fill="var(--ninja-color)" d="M30 58C15 61 10 72 3 81c15 2 28-4 36-14m48-9c15 3 20 14 27 23-15 2-28-4-36-14"/>
+    </svg>
+    <svg class="ninja-figure" viewBox="0 0 120 170" style="--ninja-color:#fb923c">
+      <path fill="var(--ninja-color)" d="M60 9C37 9 23 25 23 47L12 77l17 8 8-15v38l-12 48h70l-12-48V70l8 15 17-8-11-30C97 25 83 9 60 9Z"/>
+      <path fill="#102033" d="M29 46c5-18 17-27 31-27s26 9 31 27l-8 22H37z"/>
+      <path fill="#fff1df" d="M39 45c7-5 14-5 21 0-6 4-14 4-21 0Zm22 0c7-5 14-5 21 0-6 4-14 4-21 0Z"/>
+      <path fill="#071321" d="M35 74h50v8H35zM38 105h44v8H38z"/>
+      <path fill="var(--ninja-color)" d="M30 58C15 61 10 72 3 81c15 2 28-4 36-14m48-9c15 3 20 14 27 23-15 2-28-4-36-14"/>
+    </svg>
+    <svg class="ninja-figure" viewBox="0 0 120 170" style="--ninja-color:#4ade80">
+      <path fill="var(--ninja-color)" d="M60 9C37 9 23 25 23 47L12 77l17 8 8-15v38l-12 48h70l-12-48V70l8 15 17-8-11-30C97 25 83 9 60 9Z"/>
+      <path fill="#102033" d="M29 46c5-18 17-27 31-27s26 9 31 27l-8 22H37z"/>
+      <path fill="#dcfce7" d="M39 45c7-5 14-5 21 0-6 4-14 4-21 0Zm22 0c7-5 14-5 21 0-6 4-14 4-21 0Z"/>
+      <path fill="#071321" d="M35 74h50v8H35zM38 105h44v8H38z"/>
+      <path fill="var(--ninja-color)" d="M30 58C15 61 10 72 3 81c15 2 28-4 36-14m48-9c15 3 20 14 27 23-15 2-28-4-36-14"/>
+    </svg>
+  </div>
+
+  <footer>
+    <div class="wadah">
+      © <span id="tahun"></span> NIZAM ALFARIZI. Dibuat dengan semangat belajar.
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("tahun").textContent = new Date().getFullYear();
+
+    const bilahProgres = document.getElementById("scroll-progress-bar");
+    const elemenAnimasiGulir = document.querySelectorAll(".kartu, .keahlian, .tentang-grid, .kontak");
+    const minimAnimasi = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let pembaruanGulirTerjadwal = false;
+
+    function perbaruiEfekGulir() {
+      if (pembaruanGulirTerjadwal) return;
+      pembaruanGulirTerjadwal = true;
+
+      requestAnimationFrame(function () {
+        const tinggiGulir = document.documentElement.scrollHeight - window.innerHeight;
+        const progres = tinggiGulir > 0 ? Math.min(1, window.scrollY / tinggiGulir) : 0;
+        bilahProgres.style.transform = "scaleX(" + progres + ")";
+
+        if (!minimAnimasi) {
+          const offsetParalaks = -Math.min(window.scrollY * 0.035, 48);
+          document.documentElement.style.setProperty("--parallax-offset", offsetParalaks + "px");
+        }
+
+        pembaruanGulirTerjadwal = false;
+      });
+    }
+
+    window.addEventListener("scroll", perbaruiEfekGulir, { passive: true });
+    window.addEventListener("resize", perbaruiEfekGulir);
+    perbaruiEfekGulir();
+
+    if (!minimAnimasi && "IntersectionObserver" in window) {
+      document.body.classList.add("animasi-scroll-aktif");
+
+      const pengamatGulir = new IntersectionObserver(function (entries, observer) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("animasi-terlihat");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.15, rootMargin: "0px 0px -24px 0px" });
+
+      elemenAnimasiGulir.forEach(function (elemen) {
+        pengamatGulir.observe(elemen);
+      });
+    }
+
+    const tautanNavigasi = Array.from(document.querySelectorAll(".tautan-nav a"));
+    const bagianNavigasi = tautanNavigasi.map(function (tautan) {
+      return document.getElementById(tautan.getAttribute("href").slice(1));
+    }).filter(Boolean);
+
+    if ("IntersectionObserver" in window) {
+      const pengamatNavigasi = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+
+          tautanNavigasi.forEach(function (tautan) {
+            const aktif = tautan.getAttribute("href") === "#" + entry.target.id;
+            if (aktif) {
+              tautan.setAttribute("aria-current", "location");
+            } else {
+              tautan.removeAttribute("aria-current");
+            }
+          });
+        });
+      }, { rootMargin: "-45% 0px -45% 0px", threshold: 0 });
+
+      bagianNavigasi.forEach(function (bagian) {
+        pengamatNavigasi.observe(bagian);
+      });
+    }
+  </script>
+</body>
+</html>
